@@ -1,0 +1,335 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Customer Survey</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f6f6f6;
+            padding: 24px;
+            margin: 0
+        }
+
+        .card {
+            max-width: 860px;
+            margin: 0 auto;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 10px
+        }
+
+        .hd {
+            padding: 18px 22px;
+            border-bottom: 1px solid #eee
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 20px
+        }
+
+        .sub {
+            margin-top: 6px;
+            color: #666;
+            font-size: 12px
+        }
+
+        .sec {
+            padding: 18px 22px;
+            border-bottom: 1px solid #f0f0f0
+        }
+
+        .title {
+            font-weight: 700;
+            margin-bottom: 10px
+        }
+
+        .req {
+            color: #d00
+        }
+
+        .opts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 18px
+        }
+
+        .opt {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px
+        }
+
+        input[type="text"],
+        input[type="tel"] {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px
+        }
+
+        .hint {
+            font-size: 12px;
+            color: #666;
+            margin-top: 6px
+        }
+
+        .actions {
+            padding: 18px 22px;
+            display: flex;
+            justify-content: flex-end
+        }
+
+        button {
+            padding: 10px 14px;
+            border: 0;
+            border-radius: 8px;
+            background: #ff6b5a;
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer
+        }
+
+        .msg {
+            padding: 12px 22px;
+            display: none
+        }
+
+        .msg.err {
+            color: #b00020
+        }
+
+        .msg.ok {
+            color: #137333
+        }
+
+        .hidden {
+            display: none
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <div class="hd">
+            <h1>Customer Survey Form</h1>
+            <div class="sub">Bubblelab Laundry Sdn Bhd - Customer Feedback</div>
+        </div>
+
+        <div id="msgErr" class="msg err"></div>
+        <div id="msgOk" class="msg ok"></div>
+
+        <form id="f">
+            <div class="sec">
+                <div class="title">Age <span class="req">*</span></div>
+                <div class="opts">
+                    <label class="opt"><input type="radio" name="age_group" value="0-14" required>0-14</label>
+                    <label class="opt"><input type="radio" name="age_group" value="15-24">15-24</label>
+                    <label class="opt"><input type="radio" name="age_group" value="25-34">25-34</label>
+                    <label class="opt"><input type="radio" name="age_group" value="35-44">35-44</label>
+                    <label class="opt"><input type="radio" name="age_group" value="45-54">45-54</label>
+                    <label class="opt"><input type="radio" name="age_group" value="55-64">55-64</label>
+                    <label class="opt"><input type="radio" name="age_group" value="65-74">65-74</label>
+                    <label class="opt"><input type="radio" name="age_group" value="75-84">75-84</label>
+                    <label class="opt"><input type="radio" name="age_group" value="85 or over">85 or over</label>
+                </div>
+            </div>
+
+            <div class="sec">
+                <div class="title">Gender <span class="req">*</span></div>
+                <div class="opts">
+                    <label class="opt"><input type="radio" name="gender" value="Male" required>Male</label>
+                    <label class="opt"><input type="radio" name="gender" value="Female">Female</label>
+                </div>
+            </div>
+
+            <div class="sec">
+                <div class="title">Race <span class="req">*</span></div>
+                <div class="opts">
+                    <label class="opt"><input type="radio" name="race" value="Malay" required>Malay</label>
+                    <label class="opt"><input type="radio" name="race" value="Chinese">Chinese</label>
+                    <label class="opt"><input type="radio" name="race" value="Indian">Indian</label>
+                    <label class="opt"><input type="radio" name="race" value="Other" id="raceOther">Other</label>
+                </div>
+                <div id="raceOtherBox" class="hidden" style="margin-top:10px;">
+                    <input type="text" name="race_other" placeholder="If Other, please specify">
+                </div>
+            </div>
+
+            <div class="sec">
+                <div class="title">Mobile No.</div>
+                <input type="tel" name="mobile_no" placeholder="e.g. 012-3456789">
+                <div class="hint">For promotions or news from Bubblelab Laundry</div>
+            </div>
+
+            <div class="sec">
+                <div class="title">How often do you use self-service laundry? <span class="req">*</span></div>
+                <div class="opts">
+                    <label class="opt"><input type="radio" name="laundry_frequency" value="Daily" required>Daily</label>
+                    <label class="opt"><input type="radio" name="laundry_frequency"
+                            value="Thrice(3)/week">Thrice(3)/week</label>
+                    <label class="opt"><input type="radio" name="laundry_frequency"
+                            value="Once(1)/week">Once(1)/week</label>
+                    <label class="opt"><input type="radio" name="laundry_frequency"
+                            value="Twice(2)/week">Twice(2)/week</label>
+                    <label class="opt"><input type="radio" name="laundry_frequency"
+                            value="Occasionally">Occasionally</label>
+                </div>
+            </div>
+
+            <div class="sec">
+                <div class="title">Criteria (select max 3) <span class="req">*</span></div>
+                <div class="opts" id="criteriaOpts">
+                    <label class="opt"><input type="checkbox" name="criteria" value="Nearest">Nearest</label>
+                    <label class="opt"><input type="checkbox" name="criteria" value="Cleanliness">Cleanliness</label>
+                    <label class="opt"><input type="checkbox" name="criteria" value="Wash Quality">Wash Quality</label>
+                    <label class="opt"><input type="checkbox" name="criteria" value="Environment">Environment</label>
+                    <label class="opt"><input type="checkbox" name="criteria" value="Dry Quality">Dry Quality</label>
+                    <label class="opt"><input type="checkbox" name="criteria" value="Folding Service">Folding
+                        Service</label>
+                    <label class="opt"><input type="checkbox" name="criteria" value="Cheap">Cheap</label>
+                </div>
+                <div class="hint">Choose up to 3.</div>
+            </div>
+
+            <div class="sec">
+                <div class="title">Average spend per week <span class="req">*</span></div>
+                <div class="opts">
+                    <label class="opt"><input type="radio" name="avg_spend" value="< RM20" required>&lt; RM20</label>
+                    <label class="opt"><input type="radio" name="avg_spend" value="RM21-RM40">RM21-RM40</label>
+                    <label class="opt"><input type="radio" name="avg_spend" value="RM41-RM60">RM41-RM60</label>
+                    <label class="opt"><input type="radio" name="avg_spend" value="RM61-RM80">RM61-RM80</label>
+                    <label class="opt"><input type="radio" name="avg_spend" value="RM81-RM100">RM81-RM100</label>
+                    <label class="opt"><input type="radio" name="avg_spend" value="> RM100">&gt; RM100</label>
+                </div>
+            </div>
+
+            <div class="sec">
+                <div class="title">How do you know about us? <span class="req">*</span></div>
+                <div class="opts">
+                    <label class="opt"><input type="radio" name="discovery_channel" value="Flyer/Banner"
+                            required>Flyer/Banner</label>
+                    <label class="opt"><input type="radio" name="discovery_channel" value="Google">Google</label>
+                    <label class="opt"><input type="radio" name="discovery_channel" value="Other"
+                            id="discOther">Other</label>
+                    <label class="opt"><input type="radio" name="discovery_channel" value="By chance/Pass by">By
+                        chance/Pass by</label>
+                    <label class="opt"><input type="radio" name="discovery_channel" value="Facebook">Facebook</label>
+                    <label class="opt"><input type="radio" name="discovery_channel"
+                            value="Friends/Family">Friends/Family</label>
+                    <label class="opt"><input type="radio" name="discovery_channel" value="Website">Website</label>
+                </div>
+                <div id="discOtherBox" class="hidden" style="margin-top:10px;">
+                    <input type="text" name="discovery_other" placeholder="If Other, please specify">
+                </div>
+            </div>
+
+            <div class="actions">
+                <button type="submit">Submit</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // TODO: paste your n8n Production Webhook URL here:
+        const WEBHOOK_URL = "https://n8n.srv933577.hstgr.cloud/webhook/customer-survey";
+
+        const msgErr = document.getElementById("msgErr");
+        const msgOk = document.getElementById("msgOk");
+
+        function showErr(text) {
+            msgOk.style.display = "none";
+            msgErr.textContent = text;
+            msgErr.style.display = "block";
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+        function showOk(text) {
+            msgErr.style.display = "none";
+            msgOk.textContent = text;
+            msgOk.style.display = "block";
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // Show/hide “Other” inputs
+        const raceOtherRadio = document.getElementById("raceOther");
+        const raceOtherBox = document.getElementById("raceOtherBox");
+        document.querySelectorAll('input[name="race"]').forEach(r => {
+            r.addEventListener("change", () => {
+                raceOtherBox.classList.toggle("hidden", !raceOtherRadio.checked);
+                if (!raceOtherRadio.checked) document.querySelector('input[name="race_other"]').value = "";
+            });
+        });
+
+        const discOtherRadio = document.getElementById("discOther");
+        const discOtherBox = document.getElementById("discOtherBox");
+        document.querySelectorAll('input[name="discovery_channel"]').forEach(r => {
+            r.addEventListener("change", () => {
+                discOtherBox.classList.toggle("hidden", !discOtherRadio.checked);
+                if (!discOtherRadio.checked) document.querySelector('input[name="discovery_other"]').value = "";
+            });
+        });
+
+        // Live max-3 checkboxes
+        const criteriaBoxes = Array.from(document.querySelectorAll('input[type="checkbox"][name="criteria"]'));
+        criteriaBoxes.forEach(cb => cb.addEventListener("change", () => {
+            const checked = criteriaBoxes.filter(x => x.checked);
+            if (checked.length > 3) {
+                cb.checked = false;
+                showErr("Please select a maximum of 3 criteria.");
+            }
+        }));
+
+        document.getElementById("f").addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const fd = new FormData(e.target);
+            const criteria = criteriaBoxes.filter(x => x.checked).map(x => x.value);
+
+            if (criteria.length < 1) {
+                showErr("Please select at least 1 criteria.");
+                return;
+            }
+
+            const payload = {
+                age_group: fd.get("age_group"),
+                gender: fd.get("gender"),
+                race: fd.get("race"),
+                race_other: fd.get("race_other") || "",
+                mobile_no: fd.get("mobile_no") || "",
+                laundry_frequency: fd.get("laundry_frequency"),
+                criteria,
+                avg_spend: fd.get("avg_spend"),
+                discovery_channel: fd.get("discovery_channel"),
+                discovery_other: fd.get("discovery_other") || ""
+            };
+
+            try {
+                const res = await fetch(WEBHOOK_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload),
+                });
+
+                const data = await res.json().catch(() => ({}));
+
+                if (!res.ok || !data.ok) {
+                    showErr(data.message || "Submission failed. Please try again.");
+                    return;
+                }
+
+                showOk(data.message || "Thank you for your feedback!");
+                e.target.reset();
+                raceOtherBox.classList.add("hidden");
+                discOtherBox.classList.add("hidden");
+            } catch (err) {
+                showErr("Network error. Please try again.");
+            }
+        });
+    </script>
+</body>
+
+</html>
